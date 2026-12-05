@@ -1,9 +1,51 @@
-const inputs = document.querySelectorAll('.controls input');
+const video = document.querySelector(".viewer");
+const toggle = document.querySelector(".toggle");
+const rewind = document.querySelector(".rewind");
+const skip = document.querySelector(".skip");
+const volume = document.querySelector('[name="volume"]');
+const playbackSpeed = document.querySelector('[name="playbackSpeed"]');
+const progress = document.querySelector(".progress");
+const progressFilled = document.querySelector(".progress__filled");
 
-    function handleUpdate() {
-      const suffix = this.dataset.sizing || '';
-      document.documentElement.style.setProperty(`--${this.name}`, this.value + suffix);
+// Play and Pause
+toggle.addEventListener("click", function() {
+    if (video.paused) {
+        video.play();
+        toggle.textContent = "Ⅱ";
+    } else {
+        video.pause();
+        toggle.textContent = "►";
     }
+});
 
-    inputs.forEach(input => input.addEventListener('change', handleUpdate));
-    inputs.forEach(input => input.addEventListener('mousemove', handleUpdate));
+// Update Progress Bar
+video.addEventListener("timeupdate", function() {
+    const percentage = (video.currentTime / video.duration) * 100;
+    progressFilled.style.width = percentage + "%";
+});
+
+// Volume Control
+volume.addEventListener("input", function() {
+    video.volume = volume.value;
+});
+
+// Playback Speed
+playbackSpeed.addEventListener("input", function() {
+    video.playbackRate = playbackSpeed.value;
+});
+
+// Rewind 10 Seconds
+rewind.addEventListener("click", function() {
+    video.currentTime -= 10;
+});
+
+// Skip Forward 25 Seconds
+skip.addEventListener("click", function() {
+    video.currentTime += 25;
+});
+
+// Click Progress Bar to Change Video Time
+progress.addEventListener("click", function(e) {
+    const position = e.offsetX / progress.offsetWidth;
+    video.currentTime = position * video.duration;
+});
