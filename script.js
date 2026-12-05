@@ -11,7 +11,7 @@ const progressFilled = document.querySelector(".progress__filled");
 toggle.addEventListener("click", function() {
     if (video.paused) {
         video.play();
-        toggle.textContent = "Ⅱ";
+        toggle.textContent = "❚❚";
     } else {
         video.pause();
         toggle.textContent = "►";
